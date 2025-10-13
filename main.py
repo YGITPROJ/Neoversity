@@ -11,16 +11,19 @@ import re
 # У розрахунках необхідно враховувати лише дні, ігноруючи час (години, хвилини, секунди).
 # Для роботи з датами слід використовувати модуль datetime Python.
 
-try:
-    dateStr = input("Enter date in yyyy-mm-dd format -> ")
-    dateObj = datetime.strptime(dateStr, "%Y-%m-%d").date()
-    dateNowObj = datetime.now().date()
-    dateDeltaObj = dateNowObj - dateObj
+def days_since(date_str: str) -> int:
 
-    print(f"Left {dateDeltaObj.days} days")
-
-except ValueError:
-    print("Error: please enter the date in format yyyy-mm-dd (for example 2025-10-04)")
+    try:
+        date_obj = datetime.strptime(date_str, "%Y-%m-%d").date()
+        date_now = datetime.now().date()
+        delta_days = (date_now - date_obj).days
+        return delta_days
+    except ValueError:
+        print("Error: please enter the date in format yyyy-mm-dd (for example 2025-10-04)")
+        return -1
+    
+result = days_since("2025-10-01")
+print(result) 
 
 # Ex 2
 # Щоб виграти головний приз лотереї, необхідний збіг кількох номерів на лотерейному квитку з числами,
